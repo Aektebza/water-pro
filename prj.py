@@ -16,8 +16,8 @@ fish.penup()
 screen.addshape("la1.gif")
 screen.addshape("la2.gif")
 screen.addshape("la3.gif")
-
-
+screen.addshape('la4.gif')
+screen.addshape('l5.gif')    
 
 def hmp():
     screen.setup(width=1100, height=800)
@@ -119,7 +119,7 @@ def latwo():
     text.hideturtle()
     text.penup()
     text.goto(440, 250)
-    text.color("dark blue")
+    text.color("black")
     text.write(
     "⬇", align="center",
     font=("Arial", 70, "bold")
@@ -174,7 +174,57 @@ def lathree():
     text.hideturtle()
     text.penup()
     text.goto(440, 250)
-    text.color("dark blue")
+    text.color("black")
+    text.write(
+    "⬇", align="center",
+    font=("Arial", 70, "bold")
+    )
+    text.goto(-94,270)
+    text.write(
+    "Midnight Zone (1,000–4,000 m):", align="center",
+    font=("Arial", 46, "bold"))
+    text.goto(-177,90)
+    text.write(
+    "Pitch black the deep ocean officially begins here.\nfish:Anglerfish,Vampire squid Isopods,Dumbo octopus\n5–20 °C\n20–100 atm", align="center",font=("Arial", 20, "bold"))
+    t.goto(400,100)
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width2 - radius)
+        t.circle(radius, 90)
+        t.forward(height2 - radius)
+        t.circle(radius, 90)
+    t.end_fill()
+    text.goto(440, 100)
+    text.write(
+    "⬆", align="center",
+    font=("Arial", 70, "bold")
+    )
+    fish.hideturtle()
+    fish.shape("la3.gif")
+    fish.goto(0, -200)
+    fish.showturtle()
+    screen.update()
+
+def lafo():
+    text.clear()
+    t.clear()
+    text.goto(0, 0)
+    t.speed(3)
+    text.speed(3)
+    t.goto(400,250)
+    screen.bgcolor("#002449")
+    t.color('white')
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width2 - radius)
+        t.circle(radius, 90)
+        t.forward(height2 - radius)
+        t.circle(radius, 90)
+    t.end_fill()
+    text.hideturtle()
+    text.penup()
+    text.goto(440, 250)
+    text.color("black")
     text.write(
     "⬇", align="center",
     font=("Arial", 70, "bold")
@@ -188,18 +238,78 @@ def lathree():
         t.circle(radius, 90)
     t.end_fill()
     text.goto(440, 100)
-    text.color("dark blue")
     text.write(
     "⬆", align="center",
     font=("Arial", 70, "bold")
     )
+    text.color('white')
+    text.goto(-94,270)
+    text.write(
+    "Abyssal Zone (4,000–6,000 m):", align="center",
+    font=("Arial", 46, "bold"))
+    text.goto(-177,90)
+    text.write(
+    "Near-freezing temperatures and immense pressure.\nfish:Tripod fish,Rattail fish,Giant squid,Sea cucumber\n2 C\n400–600 atm", align="center",font=("Arial", 20, "bold"))
+
+   
     fish.hideturtle()
-    fish.shape("la3.gif")
+    fish.shape("la4.gif")
     fish.goto(0, -200)
     fish.showturtle()
     screen.update()
 
+def lafi():
+    text.clear()
+    t.clear()
+    text.goto(0, 0)
+    t.speed(3)
+    text.speed(3)
+    t.goto(400,250)
+    screen.bgcolor("#00252c")
+    t.color('white')
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width2 - radius)
+        t.circle(radius, 90)
+        t.forward(height2 - radius)
+        t.circle(radius, 90)
+    t.end_fill()
+    text.hideturtle()
+    text.penup()
+    text.goto(440, 250)
+    text.color("black")
+    text.write(
+    "⬇", align="center",
+    font=("Arial", 70, "bold")
+    )
+    t.goto(400,100)
+    t.begin_fill()
+    for _ in range(2):
+        t.forward(width2 - radius)
+        t.circle(radius, 90)
+        t.forward(height2 - radius)
+        t.circle(radius, 90)
+    t.end_fill()
+    text.goto(440, 100)
+    text.write(
+    "⬆", align="center",
+    font=("Arial", 70, "bold")
+    )
+    text.color('white')
+    text.goto(-110,270)
+    text.write(
+    "Hadal Zone (6,000–11,000 m)", align="center",
+    font=("Arial", 46, "bold"))
+    text.goto(-240,90)
+    text.write(
+    "Found only in deep V-shaped trenches.\nfish:Snailfish,pearlfish,grenadiers,cusk-eel\n1 C\n600-1100 atm", align="center",font=("Arial", 20, "bold"))
 
+   
+    fish.hideturtle()
+    fish.shape("l5.gif")
+    fish.goto(0, -200)
+    fish.showturtle()
+    screen.update()
     
 def check_click(x, y):
     if (-120 <= x <= -120 + width) and (-100 <= y <= -100 + height):
@@ -214,12 +324,21 @@ def check_click(x, y):
             latwo()
         elif l==3:
             lathree()
+        elif l==4:
+            lafo()
+        elif l==5:
+            lafi()
+
     elif (400 <= x <= 400 + width2) and (100 <= y <= 100 + height2):
         l-=1
         if l==1:
             laone()
         elif l==2:
             latwo()
+        elif l==3:
+            lathree()
+        elif l==4:
+            lafo()
 
 
 hmp()
